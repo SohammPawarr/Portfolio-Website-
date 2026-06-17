@@ -9,6 +9,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
   {
+    title: 'Syllo',
+    link: 'https://github.com/SohammPawarr/Syllo',
+    liveLink: 'https://syllostudy.vercel.app',
+    tags: ['Next.js', 'FastAPI', 'Groq AI', 'Celery'],
+    image: '/assets/syllo.png',
+    summary: 'An AI-powered web app for document analysis, interactive chat, and generating study materials like flashcards and audio summaries.'
+  },
+  {
     title: 'TaxKar',
     link: 'https://github.com/SohammPawarr/taxkar',
     tags: ['Python (Flask)', 'Financial Calc', 'Responsive'],
@@ -64,11 +72,9 @@ export default function ProjectsSection() {
 
         <div className="flex flex-col border-t border-zinc-700">
           {projects.map((proj, idx) => (
-            <a 
+            <div 
               key={idx} 
-              href={proj.link} 
-              target="_blank" 
-              rel="noopener noreferrer"
+              onClick={() => window.open(proj.link, '_blank')}
               className="group block relative py-8 md:py-12 border-b border-zinc-700 cursor-pointer overflow-visible"
             >
               {/* Image Frame rising on hover */}
@@ -104,9 +110,20 @@ export default function ProjectsSection() {
                       {tag}
                     </span>
                   ))}
+                  {proj.liveLink && (
+                    <a 
+                      href={proj.liveLink} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="ml-auto px-4 py-1 text-sm font-bold bg-[#FF5A36] text-white rounded-sm hover:bg-[#ff7b5e] transition-colors flex items-center justify-center pointer-events-auto"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      LIVE ↗
+                    </a>
+                  )}
                 </div>
               </div>
-            </a>
+            </div>
           ))}
         </div>
       </div>
