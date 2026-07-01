@@ -14,7 +14,7 @@ export default function TextMarquee() {
   useGSAP(() => {
     // Top line moves left
     gsap.to(text1.current, {
-      xPercent: -20,
+      xPercent: -35,
       ease: 'none',
       scrollTrigger: {
         trigger: container.current,
@@ -26,7 +26,7 @@ export default function TextMarquee() {
 
     // Bottom line moves right
     gsap.to(text2.current, {
-      xPercent: 20,
+      xPercent: 35,
       ease: 'none',
       scrollTrigger: {
         trigger: container.current,
@@ -50,15 +50,19 @@ export default function TextMarquee() {
   ];
 
   return (
-    <div ref={container} className="w-full overflow-hidden bg-[#1A1A1A] py-8 flex flex-col gap-4 relative z-10 cursor-default">
+    <div ref={container} className="w-full overflow-hidden bg-[#1A1A1A] py-8 flex flex-col gap-4 relative z-10 cursor-default select-none">
       <div 
         ref={text1} 
         className="whitespace-nowrap font-formula font-bold text-[9vw] md:text-[6vw] leading-none text-[#2A2A2A] uppercase tracking-[0.05em]"
         style={{ transform: 'scaleY(1.1) translateX(5%)' }}
       >
         {Array(6).fill(phrases1).flat().map((phrase, i) => (
-          <span key={i} className="group">
-            <span className="inline-block transition-colors duration-200 group-hover:text-[#FF5A36]">
+          <span 
+            key={i} 
+            className="group cursor-pointer"
+            onClick={(e) => { e.currentTarget.firstElementChild?.classList.toggle('text-[#FF5A36]'); }}
+          >
+            <span className="inline-block transition-colors duration-200 group-hover:text-[#FF5A36] group-active:text-[#FF5A36]">
               {phrase}
             </span>
             <span className="inline-block">&nbsp;</span>
@@ -71,8 +75,12 @@ export default function TextMarquee() {
         style={{ transform: 'scaleY(1.1) translateX(-30%)' }}
       >
         {Array(6).fill(phrases2).flat().map((phrase, i) => (
-          <span key={i} className="group">
-            <span className="inline-block transition-colors duration-200 group-hover:text-[#FF5A36]">
+          <span 
+            key={i} 
+            className="group cursor-pointer"
+            onClick={(e) => { e.currentTarget.firstElementChild?.classList.toggle('text-[#FF5A36]'); }}
+          >
+            <span className="inline-block transition-colors duration-200 group-hover:text-[#FF5A36] group-active:text-[#FF5A36]">
               {phrase}
             </span>
             <span className="inline-block">&nbsp;</span>

@@ -14,15 +14,15 @@ export default function Home() {
       {/* Hero Section - Sticky so it stays in background when scrolling */}
       <section className="sticky top-0 h-screen w-full flex flex-col items-center justify-center px-6 md:px-16 overflow-hidden">
         <Header />
-        <div className="flex flex-col md:flex-row w-full max-w-[90rem] gap-12 md:gap-16 items-center justify-between mt-12">
+        <div className="flex flex-col md:flex-row w-full max-w-[90rem] gap-12 md:gap-16 items-center justify-between mt-6 md:mt-12">
 
           {/* Left Side: Huge Text */}
-          <div className="w-full md:w-7/12 flex flex-col items-start order-1 md:order-1 mt-8 md:mt-0">
-            <h1 className="font-formula font-bold text-[10vw] sm:text-[11vw] md:text-[9.5vw] leading-[0.95] tracking-normal uppercase text-left w-full" style={{ transform: 'scaleY(1.1)' }}>
-              <span className="text-[#F6F1DF]">HI I AM</span> <br />
-              <span className="text-[#FF5A36]">SOHAM PAWAR</span> <br />
-              <span className="text-[#F6F1DF]">A SOFTWARE</span> <br />
-              <span className="text-[#F6F1DF]">DEVELOPER.</span>
+          <div className="w-full md:w-7/12 flex flex-col items-start order-1 md:order-1 mt-2 md:mt-0">
+            <h1 className="font-formula font-bold leading-[0.88] md:leading-[0.95] tracking-normal uppercase text-left w-full flex flex-col" style={{ transform: 'scaleY(1.1)' }}>
+              <span className="text-[#F6F1DF]/75 text-[7.5vw] sm:text-[7vw] md:text-[9.5vw] font-semibold tracking-wider mb-1 md:mb-0">HI I AM</span>
+              <span className="text-[#FF5A36] text-[15vw] sm:text-[14vw] md:text-[9.5vw] font-black drop-shadow-[0_0_25px_rgba(255,90,54,0.3)]">SOHAM PAWAR</span>
+              <span className="text-[#F6F1DF] text-[12vw] sm:text-[11vw] md:text-[9.5vw] mt-1 md:mt-0">A SOFTWARE</span>
+              <span className="text-[#F6F1DF] text-[10.3vw] sm:text-[9.5vw] md:text-[9.5vw] mt-0.5 md:mt-0">DEVELOPER.</span>
             </h1>
           </div>
 
@@ -45,20 +45,6 @@ export default function Home() {
               <p className="text-zinc-400 text-base md:text-lg leading-relaxed font-medium text-center">
                 I am Soham Pawar, a software developer with generalist experience in building robust web applications, UI architectures, and consumer software. I love everything that has to do with code, system design, and technology. As a passionate builder, the balance of engineering and design is the perfect playground for me.
               </p>
-
-              <a
-                href="https://drive.google.com/file/d/1Ulvf6NubBhZTWBy8ISEnO60aSOiDbIjZ/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative text-[#FF5A36] font-formula text-3xl md:text-5xl uppercase tracking-widest hover:text-white transition-colors flex items-center mt-6 group py-2 cursor-pointer w-fit"
-              >
-                <span>RESUME</span>
-                <span className="absolute left-full top-1/2 -translate-y-1/2 ml-2 md:ml-4">
-                  <span className="inline-block -rotate-45 opacity-0 -translate-x-4 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0">
-                    &#x2794;
-                  </span>
-                </span>
-              </a>
             </div>
           </div>
 
@@ -79,10 +65,10 @@ export default function Home() {
         </div>
 
         {/* Content for the new section */}
-        <div className="pt-40 md:pt-48 pb-10 px-6 md:px-16 flex flex-col md:flex-row w-full max-w-[90rem] mx-auto gap-16">
+        <div className="pt-28 md:pt-48 pb-6 md:pb-12 px-6 md:px-16 flex flex-col md:flex-row w-full max-w-[90rem] mx-auto gap-16">
 
           {/* Left Side: Huge Text & Graphics (like the reference) */}
-          <div className="w-full md:w-1/2 flex flex-col">
+          <div className="hidden md:flex w-full md:w-1/2 flex-col">
             <h2 className="font-formula font-bold text-[11vw] sm:text-[10vw] md:text-[6.5vw] leading-[1.1] md:leading-[0.9] tracking-normal uppercase text-left w-full md:pb-0" style={{ transform: 'scaleY(1.1)' }}>
               <span className="text-[#F6F1DF]">DEEP INTO</span> <br />
               <span className="text-[#FF5A36]">WEB</span> <br />
@@ -93,7 +79,7 @@ export default function Home() {
           </div>
 
           {/* Right Side: Tab Switcher & Accordions */}
-          <div className="w-full md:w-1/2 flex flex-col mt-10 md:mt-0 relative overflow-hidden pb-10">
+          <div className="w-full md:w-1/2 flex flex-col mt-2 md:-mt-3 lg:-mt-4 relative overflow-visible pb-0">
             <SkillsExperienceTabs />
           </div>
 

@@ -1,5 +1,5 @@
 'use client';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -43,17 +43,24 @@ export default function ProjectsSection() {
   const container = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
   useGSAP(() => {
-    gsap.to('.project-char', {
-      opacity: 1,
-      y: 0,
-      stagger: 0.05,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: titleRef.current,
-        start: 'top 85%',
+    gsap.fromTo('.project-char', 
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1,
+        y: 0,
+        stagger: 0.05,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: titleRef.current,
+          start: 'top 90%',
+          toggleActions: 'restart none restart reset',
+        }
       }
-    });
+    );
   }, { scope: container });
 
   return (
@@ -75,10 +82,15 @@ export default function ProjectsSection() {
             <div 
               key={idx} 
               onClick={() => window.open(proj.link, '_blank')}
+              onMouseEnter={() => setHoveredIdx(idx)}
+              onMouseLeave={() => setHoveredIdx(null)}
+              onTouchStart={() => setHoveredIdx(idx)}
               className="group block relative py-8 md:py-12 border-b border-zinc-700 cursor-pointer overflow-visible"
             >
-              {/* Image Frame rising on hover */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 md:left-auto md:right-[10%] md:translate-x-0 w-[90vw] max-w-[320px] md:max-w-none md:w-[480px] aspect-video md:h-[300px] pointer-events-none opacity-0 translate-y-12 scale-95 group-active:opacity-100 group-active:-translate-y-1/2 group-active:scale-100 group-active:-rotate-3 group-hover:opacity-100 group-hover:-translate-y-1/2 group-hover:scale-100 group-hover:-rotate-3 transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] z-50 p-2 md:p-3 bg-white shadow-[0_30px_60px_rgba(0,0,0,0.6)] origin-bottom">
+              {/* Image Frame rising on hover/touch */}
+              <div className={`absolute top-6 right-0 sm:right-4 md:top-1/2 md:right-[10%] w-[130px] sm:w-[170px] md:w-[480px] aspect-video md:h-[300px] pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] z-50 p-1 md:p-3 bg-white shadow-[0_15px_35px_rgba(0,0,0,0.6)] md:shadow-[0_30px_60px_rgba(0,0,0,0.6)] origin-bottom ${
+                hoveredIdx === idx ? 'opacity-100 translate-y-0 md:-translate-y-1/2 scale-100 -rotate-3' : 'opacity-0 translate-y-6 md:translate-y-12 scale-95'
+              }`}>
                 <div className="relative w-full h-full overflow-hidden border border-zinc-200">
                   <Image 
                     src={proj.image} 
@@ -115,7 +127,7 @@ export default function ProjectsSection() {
                       href={proj.liveLink} 
                       target="_blank" 
                       rel="noopener noreferrer" 
-                      className="ml-auto px-4 py-1 text-sm font-bold bg-[#FF5A36] text-white rounded-sm hover:bg-[#ff7b5e] transition-colors flex items-center justify-center pointer-events-auto"
+                      className="mt-2 md:mt-0 md:ml-auto px-4 py-1 text-sm font-bold bg-[#FF5A36] text-white rounded-sm hover:bg-[#ff7b5e] transition-colors flex items-center justify-center pointer-events-auto"
                       onClick={(e) => e.stopPropagation()}
                     >
                       LIVE ↗

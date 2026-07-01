@@ -8,7 +8,7 @@ type AccordionItem = {
 };
 
 export default function Accordion({ items }: { items: AccordionItem[] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <div className="w-full flex flex-col border-t border-zinc-700/50">

@@ -3,50 +3,60 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Accordion from './Accordion';
-import { FaPython, FaNodeJs, FaReact, FaFigma, FaGithub, FaDatabase } from 'react-icons/fa';
-import { SiJavascript, SiC, SiMongodb, SiExpress, SiFlask, SiNextdotjs, SiDjango, SiFlutter, SiPycharm, SiCanva, SiAndroidstudio, SiFirebase } from 'react-icons/si';
+import { FaPython, FaNodeJs, FaReact, FaFigma, FaGithub, FaDatabase, FaBrain, FaRobot, FaServer, FaCode, FaCheckCircle, FaGitAlt, FaGlobe } from 'react-icons/fa';
+import { SiJavascript, SiC, SiMongodb, SiExpress, SiFlask, SiNextdotjs, SiDjango, SiFlutter, SiPycharm, SiCanva, SiAndroidstudio, SiFirebase, SiTypescript, SiDart, SiPostgresql, SiRedis, SiHtml5, SiCss, SiTailwindcss, SiFastapi, SiTensorflow, SiLangchain, SiVercel, SiMapbox } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
 
 export default function SkillsExperienceTabs() {
   const [activeTab, setActiveTab] = useState<'SKILLS' | 'EXPERIENCE'>('SKILLS');
 
   return (
-    <div className="w-full flex flex-col items-center md:items-start w-full max-w-2xl mx-auto md:mx-0">
+    <div className="w-full flex flex-col items-center w-full max-w-4xl mx-auto">
 
-      {/* Tab Switch */}
-      <div className="flex items-center gap-4 mb-8 self-center md:self-start">
-        <span
+      {/* Centered Brutalist Toggle with Animated Switch */}
+      <div className="flex items-center justify-center gap-2 sm:gap-4 md:gap-8 mb-10 md:mb-12 w-full group pt-4 md:pt-0 pb-4">
+        <button
           onClick={() => setActiveTab('SKILLS')}
-          className={`font-formula font-bold text-2xl md:text-3xl uppercase tracking-wide cursor-pointer transition-colors ${activeTab === 'SKILLS' ? 'text-[#FF5A36]' : 'text-zinc-600 hover:text-zinc-400'}`}
+          className={`font-formula font-bold text-[8.5vw] sm:text-4xl md:text-5xl lg:text-6xl uppercase tracking-wider transition-all duration-500 leading-none ${
+            activeTab === 'SKILLS' 
+              ? 'text-[#FF5A36] drop-shadow-[0_0_20px_rgba(255,90,54,0.4)]' 
+              : 'text-transparent [-webkit-text-stroke:1px_#666] hover:[-webkit-text-stroke:1.5px_#FF5A36]'
+          }`}
+          style={{ transform: 'scaleY(1.1)', transformOrigin: 'bottom' }}
         >
           SKILLS
-        </span>
+        </button>
 
+        {/* Brutalist Mechanical Toggle Switch */}
         <button
           onClick={() => setActiveTab(activeTab === 'SKILLS' ? 'EXPERIENCE' : 'SKILLS')}
-          className="w-20 h-10 bg-[#F6F1DF] rounded-full relative flex items-center px-1 cursor-pointer shadow-inner"
+          className="relative w-16 sm:w-20 md:w-24 h-8 sm:h-10 md:h-12 bg-[#111111] border-2 border-[#FF5A36]/80 rounded-sm p-1 md:p-1.5 cursor-pointer transition-all duration-300 hover:border-[#FF5A36] hover:shadow-[0_0_15px_rgba(255,90,54,0.3)] shrink-0 flex items-center shadow-inner self-center -translate-y-1 sm:-translate-y-1.5 md:-translate-y-2"
+          aria-label="Toggle Skills and Experience"
         >
           <div
-            className={`w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${activeTab === 'EXPERIENCE' ? 'translate-x-10' : 'translate-x-0'}`}
+            className={`w-6 sm:w-8 md:w-9 h-6 sm:h-8 md:h-9 bg-[#FF5A36] rounded-none shadow-[0_0_12px_rgba(255,90,54,0.6)] transition-transform duration-500 ease-[cubic-bezier(0.87,0,0.13,1)] flex items-center justify-center ${
+              activeTab === 'EXPERIENCE' ? 'translate-x-8 sm:translate-x-10 md:translate-x-12' : 'translate-x-0'
+            }`}
           >
-            {activeTab === 'SKILLS' ? (
-              <span className="text-[#FF5A36] font-bold text-lg leading-none">←</span>
-            ) : (
-              <span className="text-zinc-300 font-bold text-lg leading-none border-2 border-zinc-200 rounded-full w-4 h-4"></span>
-            )}
+            <div className="w-2 sm:w-2.5 md:w-3 h-2 sm:h-2.5 md:h-3 bg-[#111111] rounded-none" />
           </div>
         </button>
 
-        <span
+        <button
           onClick={() => setActiveTab('EXPERIENCE')}
-          className={`font-formula font-bold text-2xl md:text-3xl uppercase tracking-wide cursor-pointer transition-colors ${activeTab === 'EXPERIENCE' ? 'text-[#F6F1DF]' : 'text-zinc-600 hover:text-zinc-400'}`}
+          className={`font-formula font-bold text-[8.5vw] sm:text-4xl md:text-5xl lg:text-6xl uppercase tracking-wider transition-all duration-500 leading-none ${
+            activeTab === 'EXPERIENCE' 
+              ? 'text-[#FF5A36] drop-shadow-[0_0_20px_rgba(255,90,54,0.4)]' 
+              : 'text-transparent [-webkit-text-stroke:1px_#666] hover:[-webkit-text-stroke:1.5px_#FF5A36]'
+          }`}
+          style={{ transform: 'scaleY(1.1)', transformOrigin: 'bottom' }}
         >
           EXPERIENCE
-        </span>
+        </button>
       </div>
 
       {/* Content Area */}
-      <div className="relative w-full overflow-visible min-h-[400px]">
+      <div className="relative w-full overflow-visible min-h-[180px] md:min-h-[400px]">
 
         {/* SKILLS Content */}
         <div
@@ -54,59 +64,76 @@ export default function SkillsExperienceTabs() {
         >
           <Accordion items={[
             {
-              title: "Languages",
+              title: "Languages & Frontend",
               content: (
-                <div className="flex flex-wrap gap-3 mt-2">
+                <div className="flex flex-wrap gap-2 md:gap-3 mt-2">
                   {[
                     { name: 'Python', icon: <FaPython /> },
                     { name: 'JavaScript', icon: <SiJavascript /> },
+                    { name: 'TypeScript', icon: <SiTypescript /> },
                     { name: 'SQL', icon: <FaDatabase /> },
-                    { name: 'C', icon: <SiC /> }
-                  ].map(lang => (
-                    <span key={lang.name} className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-700 bg-zinc-800/50 text-[#F6F1DF] text-sm md:text-base tracking-wide">
-                      <span className="text-[#FF5A36] text-lg">{lang.icon}</span> {lang.name}
+                    { name: 'Dart', icon: <SiDart /> },
+                    { name: 'C', icon: <SiC /> },
+                    { name: 'React.js', icon: <FaReact /> },
+                    { name: 'Next.js', icon: <SiNextdotjs /> },
+                    { name: 'Flutter', icon: <SiFlutter /> },
+                    { name: 'HTML5', icon: <SiHtml5 /> },
+                    { name: 'CSS3', icon: <SiCss /> },
+                    { name: 'Tailwind CSS', icon: <SiTailwindcss /> }
+                  ].map(skill => (
+                    <span key={skill.name} className="flex items-center gap-1.5 md:gap-2 px-3 py-1.5 md:px-5 md:py-2.5 rounded-full border border-zinc-700 bg-zinc-800/50 text-[#F6F1DF] text-xs md:text-base tracking-wide">
+                      <span className="text-[#FF5A36] text-sm md:text-lg">{skill.icon}</span> {skill.name}
                     </span>
                   ))}
                 </div>
               )
             },
             {
-              title: "Frameworks",
+              title: "Backend & AI/ML",
               content: (
-                <div className="flex flex-wrap gap-3 mt-2">
+                <div className="flex flex-wrap gap-2 md:gap-3 mt-2">
                   {[
                     { name: 'Node.js', icon: <FaNodeJs /> },
-                    { name: 'React.js', icon: <FaReact /> },
-                    { name: 'SQL', icon: <FaDatabase /> },
-                    { name: 'MongoDB', icon: <SiMongodb /> },
-                    { name: 'Express.js', icon: <SiExpress /> },
+                    { name: 'FastAPI', icon: <SiFastapi /> },
                     { name: 'Flask', icon: <SiFlask /> },
-                    { name: 'Next.js', icon: <SiNextdotjs /> },
                     { name: 'Django', icon: <SiDjango /> },
-                    { name: 'Flutter', icon: <SiFlutter /> }
-                  ].map(tech => (
-                    <span key={tech.name} className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-700 bg-zinc-800/50 text-[#F6F1DF] text-sm md:text-base tracking-wide">
-                      <span className="text-[#FF5A36] text-lg">{tech.icon}</span> {tech.name}
+                    { name: 'Express.js', icon: <SiExpress /> },
+                    { name: 'PostgreSQL', icon: <SiPostgresql /> },
+                    { name: 'MongoDB', icon: <SiMongodb /> },
+                    { name: 'Redis', icon: <SiRedis /> },
+                    { name: 'LangChain', icon: <SiLangchain /> },
+                    { name: 'Groq AI', icon: <FaBrain /> },
+                    { name: 'TensorFlow Lite', icon: <SiTensorflow /> },
+                    { name: 'FastEmbed', icon: <FaCode /> },
+                    { name: 'RAG', icon: <FaRobot /> },
+                    { name: 'Vector Embeddings', icon: <FaDatabase /> },
+                    { name: 'Celery', icon: <FaServer /> }
+                  ].map(skill => (
+                    <span key={skill.name} className="flex items-center gap-1.5 md:gap-2 px-3 py-1.5 md:px-5 md:py-2.5 rounded-full border border-zinc-700 bg-zinc-800/50 text-[#F6F1DF] text-xs md:text-base tracking-wide">
+                      <span className="text-[#FF5A36] text-sm md:text-lg">{skill.icon}</span> {skill.name}
                     </span>
                   ))}
                 </div>
               )
             },
             {
-              title: "Developer Tools",
+              title: "Tools & Practices",
               content: (
-                <div className="flex flex-wrap gap-3 mt-2">
+                <div className="flex flex-wrap gap-2 md:gap-3 mt-2">
                   {[
-                    { name: 'VS Code', icon: <VscVscode /> },
-                    { name: 'PyCharm', icon: <SiPycharm /> },
-                    { name: 'Figma', icon: <FaFigma /> },
-                    { name: 'Canva', icon: <SiCanva /> },
                     { name: 'Git & GitHub', icon: <FaGithub /> },
+                    { name: 'Firebase', icon: <SiFirebase /> },
+                    { name: 'Figma', icon: <FaFigma /> },
+                    { name: 'Vercel', icon: <SiVercel /> },
+                    { name: 'Mapbox', icon: <SiMapbox /> },
+                    { name: 'REST APIs', icon: <FaGlobe /> },
+                    { name: 'Agile', icon: <FaCheckCircle /> },
+                    { name: 'CI/CD', icon: <FaGitAlt /> },
                     { name: 'Android Studio', icon: <SiAndroidstudio /> },
-                    { name: 'Firebase', icon: <SiFirebase /> }
-                  ].map(tool => (
-                    <span key={tool.name} className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-700 bg-zinc-800/50 text-[#F6F1DF] text-sm md:text-base tracking-wide">
-                      <span className="text-[#FF5A36] text-lg">{tool.icon}</span> {tool.name}
+                    { name: 'VS Code', icon: <VscVscode /> }
+                  ].map(skill => (
+                    <span key={skill.name} className="flex items-center gap-1.5 md:gap-2 px-3 py-1.5 md:px-5 md:py-2.5 rounded-full border border-zinc-700 bg-zinc-800/50 text-[#F6F1DF] text-xs md:text-base tracking-wide">
+                      <span className="text-[#FF5A36] text-sm md:text-lg">{skill.icon}</span> {skill.name}
                     </span>
                   ))}
                 </div>
@@ -119,66 +146,39 @@ export default function SkillsExperienceTabs() {
         <div
           className={`w-full transition-all duration-700 ease-in-out ${activeTab === 'EXPERIENCE' ? 'translate-x-0 opacity-100 relative z-10' : 'translate-x-16 opacity-0 absolute top-0 pointer-events-none'}`}
         >
-          <Accordion items={[
-            {
-              title: "Cipla Ltd.",
-              content: (
-                <div className="flex flex-col gap-4 mt-2">
-                  <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-zinc-700/50 pb-4">
-                    <div className="flex items-center gap-4">
-                      <div className="relative w-12 h-12 bg-white rounded-md overflow-hidden flex items-center justify-center shadow-lg shrink-0">
-                        <Image src="/assets/cipla.png" alt="Cipla Logo" fill className="object-contain p-1" />
-                      </div>
-                      <div className="flex flex-col">
-                        <h4 className="text-[#FF5A36] font-formula font-bold text-xl tracking-wide uppercase">Cipla Ltd.</h4>
-                        <span className="text-zinc-500 font-medium text-sm">Dec 2025 - Jan 2026</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="text-[#F6F1DF] font-medium text-base">
-                    Web Development Intern
-                    <span className="text-zinc-600 mx-2">|</span>
-                    On-Site
-                    <span className="text-zinc-600 mx-2">|</span>
-                    React.js
-                  </div>
-                  <ul className="list-disc list-outside ml-5 space-y-3 text-zinc-400 mt-2 text-sm md:text-base">
-                    <li>Implemented workflow models into functional web pages for internal admin and CRM portals.</li>
-                    <li>Converted business workflow requirements into functional Webpages using React.js.</li>
-                    <li>Gained hands-on experience in building real-world enterprise workflow systems within a corporate IT environment.</li>
-                  </ul>
-                </div>
-              )
-            },
-            {
-              title: "Jio",
-              content: (
-                <div className="flex flex-col gap-4 mt-2">
-                  <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-zinc-700/50 pb-4">
-                    <div className="flex items-center gap-4">
-                      <div className="relative w-12 h-12 bg-white rounded-md overflow-hidden flex items-center justify-center shadow-lg shrink-0">
-                        <Image src="/assets/Jio.png" alt="Jio Logo" fill className="object-contain p-1" />
-                      </div>
-                      <div className="flex flex-col">
-                        <h4 className="text-[#FF5A36] font-formula font-bold text-xl tracking-wide uppercase">Jio</h4>
-                        <span className="text-zinc-500 font-medium text-sm">May 2026 - July 2026</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="text-[#F6F1DF] font-medium text-base">
-                    Web Development Intern
-                    <span className="text-zinc-600 mx-2">|</span>
-                    On-Site
-                    <span className="text-zinc-600 mx-2">|</span>
-                    Next.js,Node.js
-                  </div>
-                  <ul className="list-disc list-outside ml-5 space-y-3 text-zinc-400 mt-2 text-sm md:text-base">
-                    <li>Currently working in JIO.</li>
-                  </ul>
-                </div>
-              )
-            }
-          ]} />
+          <div className="flex flex-wrap items-start justify-center gap-6 sm:gap-10 md:gap-12 w-full mt-4">
+            
+            {/* Cipla Logo */}
+            <div className="flex flex-col items-center gap-3 sm:gap-4 md:gap-6 w-[95px] sm:w-[130px] md:w-[160px]">
+               <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 flex items-center justify-center relative">
+                 <Image src="/assets/cipla.png" alt="Cipla" fill className="object-contain" />
+               </div>
+               <span className="text-[#F6F1DF] font-formula font-bold text-base sm:text-xl md:text-2xl uppercase tracking-widest text-center leading-[0.9]" style={{ transform: 'scaleY(1.1)' }}>
+                 Cipla Ltd.
+               </span>
+            </div>
+            
+            {/* Jio Logo */}
+            <div className="flex flex-col items-center gap-3 sm:gap-4 md:gap-6 w-[95px] sm:w-[130px] md:w-[160px]">
+               <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 flex items-center justify-center relative">
+                 <Image src="/assets/Jio.png" alt="Jio" fill className="object-contain" />
+               </div>
+               <span className="text-[#F6F1DF] font-formula font-bold text-base sm:text-xl md:text-2xl uppercase tracking-widest text-center leading-[0.9]" style={{ transform: 'scaleY(1.1)' }}>
+                 Jio
+               </span>
+            </div>
+
+            {/* Ghostnett Logo */}
+            <div className="flex flex-col items-center gap-3 sm:gap-4 md:gap-6 w-[95px] sm:w-[130px] md:w-[160px]">
+               <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 flex items-center justify-center relative">
+                 <Image src="/assets/ghostnett.png" alt="Ghostnett" fill className="object-contain" />
+               </div>
+               <span className="text-[#F6F1DF] font-formula font-bold text-base sm:text-xl md:text-2xl uppercase tracking-widest text-center leading-[0.9]" style={{ transform: 'scaleY(1.1)' }}>
+                 Ghostnett
+               </span>
+            </div>
+            
+          </div>
         </div>
 
       </div>
