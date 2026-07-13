@@ -6,7 +6,7 @@ export default function Header() {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <header className="absolute top-0 left-0 w-full z-50 flex flex-col md:flex-row items-center justify-between px-6 py-6 md:px-12 mix-blend-difference gap-4 md:gap-0">
+    <header className="absolute top-0 left-0 w-full z-50 flex flex-col md:flex-row items-center justify-between px-6 py-4 md:py-6 md:px-12 mix-blend-difference gap-2 md:gap-0">
       {/* Expanding Initials Logo */}
       <div 
         onClick={() => setIsExpanded(!isExpanded)}

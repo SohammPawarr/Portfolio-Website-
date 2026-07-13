@@ -12,12 +12,12 @@ export default function Home() {
     <main className="relative bg-[#111111] w-full overflow-clip">
 
       {/* Hero Section - Sticky so it stays in background when scrolling */}
-      <section className="sticky top-0 h-screen w-full flex flex-col items-center justify-center px-6 md:px-16 overflow-hidden">
+      <section className="sticky top-0 min-h-screen md:h-screen w-full flex flex-col items-center justify-center px-6 md:px-16 pt-16 sm:pt-20 md:pt-0 pb-8 md:pb-0 overflow-hidden">
         <Header />
-        <div className="flex flex-col md:flex-row w-full max-w-[90rem] gap-12 md:gap-16 items-center justify-between mt-6 md:mt-12">
+        <div className="flex flex-col md:flex-row w-full max-w-[90rem] gap-8 md:gap-16 items-center justify-between mt-0 md:mt-12">
 
           {/* Left Side: Huge Text */}
-          <div className="w-full md:w-7/12 flex flex-col items-start order-1 md:order-1 mt-2 md:mt-0">
+          <div className="w-full md:w-7/12 flex flex-col items-start order-1 md:order-1 mt-0">
             <h1 className="font-formula font-bold leading-[0.88] md:leading-[0.95] tracking-normal uppercase text-left w-full flex flex-col" style={{ transform: 'scaleY(1.1)' }}>
               <span className="text-[#F6F1DF]/75 text-[7.5vw] sm:text-[7vw] md:text-[9.5vw] font-semibold tracking-wider mb-1 md:mb-0">HI I AM</span>
               <span className="text-[#FF5A36] text-[15vw] sm:text-[14vw] md:text-[9.5vw] font-black drop-shadow-[0_0_25px_rgba(255,90,54,0.3)]">SOHAM PAWAR</span>
