@@ -59,7 +59,7 @@ export default function Footer() {
                 <a href="#contact" className="hover:opacity-70 transition-opacity">Contact</a>
              </div>
 
-             <a href="https://bit.ly/4w6ajFg" target="_blank" rel="noopener noreferrer" className="bg-[#111111] text-[#F6F1DF] font-formula font-bold text-base sm:text-xl md:text-2xl tracking-[0.08em] px-4 py-2.5 md:px-6 md:py-3 uppercase flex items-center justify-center gap-1 md:gap-2 hover:bg-[#222] transition-colors rounded-sm shadow-xl mt-2 md:mt-4" style={{ transform: 'scaleY(1.1)' }}>
+             <a href="https://sohammresume.vercel.app" target="_blank" rel="noopener noreferrer" className="bg-[#111111] text-[#F6F1DF] font-formula font-bold text-base sm:text-xl md:text-2xl tracking-[0.08em] px-4 py-2.5 md:px-6 md:py-3 uppercase flex items-center justify-center gap-1 md:gap-2 hover:bg-[#222] transition-colors rounded-sm shadow-xl mt-2 md:mt-4" style={{ transform: 'scaleY(1.1)' }}>
                 RESUME <span className="inline-block -rotate-45 ml-1">&#x2794;</span>
              </a>
 

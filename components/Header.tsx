@@ -38,7 +38,7 @@ export default function Header() {
         <Link href="#skills" className="hover:text-[#FF5A36] transition-colors">SKILLS & EXPERIENCE</Link>
         <Link href="#projects" className="hover:text-[#FF5A36] transition-colors">PROJECTS</Link>
         <Link href="#contact" className="hover:text-[#FF5A36] transition-colors">CONTACT</Link>
-        <a href="https://bit.ly/4w6ajFg" target="_blank" rel="noopener noreferrer" className="text-[#FF5A36] hover:text-white transition-colors font-bold">
+        <a href="https://sohammresume.vercel.app" target="_blank" rel="noopener noreferrer" className="text-[#FF5A36] hover:text-white transition-colors font-bold">
           RESUME
         </a>
       </nav>

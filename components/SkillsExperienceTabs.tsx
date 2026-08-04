@@ -146,35 +146,45 @@ export default function SkillsExperienceTabs() {
         <div
           className={`w-full transition-all duration-700 ease-in-out ${activeTab === 'EXPERIENCE' ? 'translate-x-0 opacity-100 relative z-10' : 'translate-x-16 opacity-0 absolute top-0 pointer-events-none'}`}
         >
-          <div className="flex flex-wrap items-start justify-center gap-6 sm:gap-10 md:gap-12 w-full mt-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-10 sm:gap-y-10 md:gap-x-12 md:gap-y-6 w-full mt-2 md:mt-0 place-items-start justify-items-center max-w-lg mx-auto">
             
             {/* Cipla Logo */}
-            <div className="flex flex-col items-center gap-3 sm:gap-4 md:gap-6 w-[95px] sm:w-[130px] md:w-[160px]">
-               <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 flex items-center justify-center relative">
+            <div className="flex flex-col items-center gap-2 sm:gap-4 md:gap-3 w-[95px] sm:w-[130px] md:w-[140px]">
+               <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-28 md:h-28 flex items-center justify-center relative">
                  <Image src="/assets/cipla.png" alt="Cipla" fill className="object-contain" />
                </div>
-               <span className="text-[#F6F1DF] font-formula font-bold text-base sm:text-xl md:text-2xl uppercase tracking-widest text-center leading-[0.9]" style={{ transform: 'scaleY(1.1)' }}>
+               <span className="text-[#F6F1DF] font-formula font-bold text-base sm:text-xl md:text-xl uppercase tracking-widest text-center leading-[0.9]" style={{ transform: 'scaleY(1.1)' }}>
                  Cipla Ltd.
                </span>
             </div>
             
             {/* Jio Logo */}
-            <div className="flex flex-col items-center gap-3 sm:gap-4 md:gap-6 w-[95px] sm:w-[130px] md:w-[160px]">
-               <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 flex items-center justify-center relative">
+            <div className="flex flex-col items-center gap-2 sm:gap-4 md:gap-3 w-[95px] sm:w-[130px] md:w-[140px]">
+               <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-28 md:h-28 flex items-center justify-center relative">
                  <Image src="/assets/Jio.png" alt="Jio" fill className="object-contain" />
                </div>
-               <span className="text-[#F6F1DF] font-formula font-bold text-base sm:text-xl md:text-2xl uppercase tracking-widest text-center leading-[0.9]" style={{ transform: 'scaleY(1.1)' }}>
+               <span className="text-[#F6F1DF] font-formula font-bold text-base sm:text-xl md:text-xl uppercase tracking-widest text-center leading-[0.9]" style={{ transform: 'scaleY(1.1)' }}>
                  Jio
                </span>
             </div>
 
             {/* Ghostnett Logo */}
-            <div className="flex flex-col items-center gap-3 sm:gap-4 md:gap-6 w-[95px] sm:w-[130px] md:w-[160px]">
-               <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 flex items-center justify-center relative">
+            <div className="flex flex-col items-center gap-2 sm:gap-4 md:gap-3 w-[95px] sm:w-[130px] md:w-[140px]">
+               <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-28 md:h-28 flex items-center justify-center relative">
                  <Image src="/assets/ghostnett.png" alt="Ghostnett" fill className="object-contain" />
                </div>
-               <span className="text-[#F6F1DF] font-formula font-bold text-base sm:text-xl md:text-2xl uppercase tracking-widest text-center leading-[0.9]" style={{ transform: 'scaleY(1.1)' }}>
+               <span className="text-[#F6F1DF] font-formula font-bold text-base sm:text-xl md:text-xl uppercase tracking-widest text-center leading-[0.9]" style={{ transform: 'scaleY(1.1)' }}>
                  Ghostnett
+               </span>
+            </div>
+            
+            {/* Technowin Logo */}
+            <div className="flex flex-col items-center gap-2 sm:gap-4 md:gap-3 w-[95px] sm:w-[130px] md:w-[140px]">
+               <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-28 md:h-28 flex items-center justify-center relative">
+                 <Image src="/assets/technowin.png" alt="Technowin" fill className="object-contain" />
+               </div>
+               <span className="text-[#F6F1DF] font-formula font-bold text-base sm:text-xl md:text-lg uppercase tracking-widest text-center leading-[0.9]" style={{ transform: 'scaleY(1.1)' }}>
+                 Technowin IT INFRA LTD
                </span>
             </div>
             
